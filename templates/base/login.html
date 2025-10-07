@@ -1,0 +1,29 @@
+{% extends "main.html" %}      
+{% block content %}  
+
+<div>
+    <div>
+        {% if login_message != '' %}
+        <div class="w3-panel w3-pale-red w3-bottombar w3-border-red w3-border w3-card-4">
+            <h3 style="margin-top:10px;">Login failed</h3>
+            <p>Wrong email or password</p>
+        </div>
+        {% endif %}
+        
+        <form action="{% url 'login' %}" method="POST">
+            {% csrf_token %}
+                <br>
+                <label for="username">Username: </label>
+                <input class="w3-input w3-border w3-round-large" type="text" name="username" placeholder="Enter Username"   >
+                <br>
+                <label for="password">Password: </label>
+                <input class="w3-input w3-border w3-round-large" type="password" name="password" placeholder="Enter Password" >
+                <br>
+            <input type="submit" value="Login">  
+            <br><br>
+        </form>
+        <p>Nemáš ještě účet? <a href="{% url 'register' %}">Registrovat se</a></p>
+    </div>
+</div>
+
+{% endblock content %}

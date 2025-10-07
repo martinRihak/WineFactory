@@ -1,0 +1,75 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+
+<div class="register-container ">
+    <div class="w3-display-middle w3-col m8 l6 w3-center">
+        <div class="w3-card-4 w3-round-large w3-margin-top w3-padding-32">
+            <h2 class="w3-text-teal w3-center w3-margin-bottom">Registrace nového uživatele</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} w3-margin-bottom w3-round w3-padding w3-border">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" action="{% url 'register' %}" class="w3-container">
+                {% csrf_token %}
+
+                <div class="w3-section w3-margin-bottom">
+                    <h5 class="w3-text-grey w3-small">{{ form.username.label }}</h5>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <p class="w3-text-red w3-small">{{ form.username.errors|join:", " }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="w3-section w3-margin-bottom">
+                    <h5 class="w3-text-grey w3-small">{{ form.email.label }}</h5>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <p class="w3-text-red w3-small">{{ form.email.errors|join:", " }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="w3-section w3-margin-bottom">
+                    <h5 class="w3-text-grey w3-small">{{ form.password1.label }}</h5>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}
+                        <p class="w3-text-red w3-small">{{ form.password1.errors|join:", " }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="w3-section w3-margin-bottom">
+                    <h5 class="w3-text-grey w3-small">{{ form.password2.label }}</h5>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                        <p class="w3-text-red w3-small">{{ form.password2.errors|join:", " }}</p>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="w3-button w3-block w3-blue w3-round-large w3-margin-top w3-hover-light-grey">Registrovat se</button>
+            </form>
+
+            <p class="w3-center w3-margin-top w3-small">
+                Máš už účet? <a href="{% url 'login' %}" class="w3-text-teal w3-hover-text-blue">Přihlásit se</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .alert {
+        padding: 10px;
+        margin: 10px 0;
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    /* Příklad pro error zprávy */
+</style>
+
+{% endblock content %}
